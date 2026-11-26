@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All app data lives in `src/lib/store.tsx` (React context in __root), seeded deterministically; no backend by user spec.
+- Each role page wraps itself in `AppShell rol=...`, which also guards the role client-side (demo only).
+- Fixed "today" is `HOY` in the store so seeded sessions and closed/open logic stay coherent.

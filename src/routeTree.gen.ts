@@ -10,33 +10,194 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAuditoriaRouteImport } from './routes/admin.auditoria'
+import { Route as AdminCalendarioRouteImport } from './routes/admin.calendario'
+import { Route as AdminMatriculasRouteImport } from './routes/admin.matriculas'
+import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
+import { Route as EstudianteIndexRouteImport } from './routes/estudiante.index'
+import { Route as EstudianteCalificacionesRouteImport } from './routes/estudiante.calificaciones'
+import { Route as EstudianteHistorialRouteImport } from './routes/estudiante.historial'
+import { Route as ProfesorIndexRouteImport } from './routes/profesor.index'
+import { Route as ProfesorNotasRouteImport } from './routes/profesor.notas'
+import { Route as ProfesorReportesRouteImport } from './routes/profesor.reportes'
+import { Route as ProfesorAsistenciaCsIdRouteImport } from './routes/profesor.asistencia.$csId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAuditoriaRoute = AdminAuditoriaRouteImport.update({
+  id: '/admin/auditoria',
+  path: '/admin/auditoria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminCalendarioRoute = AdminCalendarioRouteImport.update({
+  id: '/admin/calendario',
+  path: '/admin/calendario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminMatriculasRoute = AdminMatriculasRouteImport.update({
+  id: '/admin/matriculas',
+  path: '/admin/matriculas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminUsuariosRoute = AdminUsuariosRouteImport.update({
+  id: '/admin/usuarios',
+  path: '/admin/usuarios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EstudianteIndexRoute = EstudianteIndexRouteImport.update({
+  id: '/estudiante/',
+  path: '/estudiante/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EstudianteCalificacionesRoute =
+  EstudianteCalificacionesRouteImport.update({
+    id: '/estudiante/calificaciones',
+    path: '/estudiante/calificaciones',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const EstudianteHistorialRoute = EstudianteHistorialRouteImport.update({
+  id: '/estudiante/historial',
+  path: '/estudiante/historial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfesorIndexRoute = ProfesorIndexRouteImport.update({
+  id: '/profesor/',
+  path: '/profesor/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfesorNotasRoute = ProfesorNotasRouteImport.update({
+  id: '/profesor/notas',
+  path: '/profesor/notas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfesorReportesRoute = ProfesorReportesRouteImport.update({
+  id: '/profesor/reportes',
+  path: '/profesor/reportes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfesorAsistenciaCsIdRoute = ProfesorAsistenciaCsIdRouteImport.update({
+  id: '/profesor/asistencia/$csId',
+  path: '/profesor/asistencia/$csId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin/auditoria': typeof AdminAuditoriaRoute
+  '/admin/calendario': typeof AdminCalendarioRoute
+  '/admin/matriculas': typeof AdminMatriculasRoute
+  '/admin/usuarios': typeof AdminUsuariosRoute
+  '/estudiante/calificaciones': typeof EstudianteCalificacionesRoute
+  '/estudiante/historial': typeof EstudianteHistorialRoute
+  '/profesor/notas': typeof ProfesorNotasRoute
+  '/profesor/reportes': typeof ProfesorReportesRoute
+  '/admin/': typeof AdminIndexRoute
+  '/estudiante/': typeof EstudianteIndexRoute
+  '/profesor/': typeof ProfesorIndexRoute
+  '/profesor/asistencia/$csId': typeof ProfesorAsistenciaCsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin/auditoria': typeof AdminAuditoriaRoute
+  '/admin/calendario': typeof AdminCalendarioRoute
+  '/admin/matriculas': typeof AdminMatriculasRoute
+  '/admin/usuarios': typeof AdminUsuariosRoute
+  '/estudiante/calificaciones': typeof EstudianteCalificacionesRoute
+  '/estudiante/historial': typeof EstudianteHistorialRoute
+  '/profesor/notas': typeof ProfesorNotasRoute
+  '/profesor/reportes': typeof ProfesorReportesRoute
+  '/admin': typeof AdminIndexRoute
+  '/estudiante': typeof EstudianteIndexRoute
+  '/profesor': typeof ProfesorIndexRoute
+  '/profesor/asistencia/$csId': typeof ProfesorAsistenciaCsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin/auditoria': typeof AdminAuditoriaRoute
+  '/admin/calendario': typeof AdminCalendarioRoute
+  '/admin/matriculas': typeof AdminMatriculasRoute
+  '/admin/usuarios': typeof AdminUsuariosRoute
+  '/estudiante/calificaciones': typeof EstudianteCalificacionesRoute
+  '/estudiante/historial': typeof EstudianteHistorialRoute
+  '/profesor/notas': typeof ProfesorNotasRoute
+  '/profesor/reportes': typeof ProfesorReportesRoute
+  '/admin/': typeof AdminIndexRoute
+  '/estudiante/': typeof EstudianteIndexRoute
+  '/profesor/': typeof ProfesorIndexRoute
+  '/profesor/asistencia/$csId': typeof ProfesorAsistenciaCsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin/auditoria'
+    | '/admin/calendario'
+    | '/admin/matriculas'
+    | '/admin/usuarios'
+    | '/estudiante/calificaciones'
+    | '/estudiante/historial'
+    | '/profesor/notas'
+    | '/profesor/reportes'
+    | '/admin/'
+    | '/estudiante/'
+    | '/profesor/'
+    | '/profesor/asistencia/$csId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin/auditoria'
+    | '/admin/calendario'
+    | '/admin/matriculas'
+    | '/admin/usuarios'
+    | '/estudiante/calificaciones'
+    | '/estudiante/historial'
+    | '/profesor/notas'
+    | '/profesor/reportes'
+    | '/admin'
+    | '/estudiante'
+    | '/profesor'
+    | '/profesor/asistencia/$csId'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin/auditoria'
+    | '/admin/calendario'
+    | '/admin/matriculas'
+    | '/admin/usuarios'
+    | '/estudiante/calificaciones'
+    | '/estudiante/historial'
+    | '/profesor/notas'
+    | '/profesor/reportes'
+    | '/admin/'
+    | '/estudiante/'
+    | '/profesor/'
+    | '/profesor/asistencia/$csId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminAuditoriaRoute: typeof AdminAuditoriaRoute
+  AdminCalendarioRoute: typeof AdminCalendarioRoute
+  AdminMatriculasRoute: typeof AdminMatriculasRoute
+  AdminUsuariosRoute: typeof AdminUsuariosRoute
+  EstudianteCalificacionesRoute: typeof EstudianteCalificacionesRoute
+  EstudianteHistorialRoute: typeof EstudianteHistorialRoute
+  ProfesorNotasRoute: typeof ProfesorNotasRoute
+  ProfesorReportesRoute: typeof ProfesorReportesRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  EstudianteIndexRoute: typeof EstudianteIndexRoute
+  ProfesorIndexRoute: typeof ProfesorIndexRoute
+  ProfesorAsistenciaCsIdRoute: typeof ProfesorAsistenciaCsIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +209,107 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/auditoria': {
+      id: '/admin/auditoria'
+      path: '/admin/auditoria'
+      fullPath: '/admin/auditoria'
+      preLoaderRoute: typeof AdminAuditoriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/calendario': {
+      id: '/admin/calendario'
+      path: '/admin/calendario'
+      fullPath: '/admin/calendario'
+      preLoaderRoute: typeof AdminCalendarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/matriculas': {
+      id: '/admin/matriculas'
+      path: '/admin/matriculas'
+      fullPath: '/admin/matriculas'
+      preLoaderRoute: typeof AdminMatriculasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/usuarios': {
+      id: '/admin/usuarios'
+      path: '/admin/usuarios'
+      fullPath: '/admin/usuarios'
+      preLoaderRoute: typeof AdminUsuariosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/estudiante/': {
+      id: '/estudiante/'
+      path: '/estudiante'
+      fullPath: '/estudiante/'
+      preLoaderRoute: typeof EstudianteIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/estudiante/calificaciones': {
+      id: '/estudiante/calificaciones'
+      path: '/estudiante/calificaciones'
+      fullPath: '/estudiante/calificaciones'
+      preLoaderRoute: typeof EstudianteCalificacionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/estudiante/historial': {
+      id: '/estudiante/historial'
+      path: '/estudiante/historial'
+      fullPath: '/estudiante/historial'
+      preLoaderRoute: typeof EstudianteHistorialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profesor/': {
+      id: '/profesor/'
+      path: '/profesor'
+      fullPath: '/profesor/'
+      preLoaderRoute: typeof ProfesorIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profesor/notas': {
+      id: '/profesor/notas'
+      path: '/profesor/notas'
+      fullPath: '/profesor/notas'
+      preLoaderRoute: typeof ProfesorNotasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profesor/reportes': {
+      id: '/profesor/reportes'
+      path: '/profesor/reportes'
+      fullPath: '/profesor/reportes'
+      preLoaderRoute: typeof ProfesorReportesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profesor/asistencia/$csId': {
+      id: '/profesor/asistencia/$csId'
+      path: '/profesor/asistencia/$csId'
+      fullPath: '/profesor/asistencia/$csId'
+      preLoaderRoute: typeof ProfesorAsistenciaCsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminAuditoriaRoute: AdminAuditoriaRoute,
+  AdminCalendarioRoute: AdminCalendarioRoute,
+  AdminMatriculasRoute: AdminMatriculasRoute,
+  AdminUsuariosRoute: AdminUsuariosRoute,
+  EstudianteCalificacionesRoute: EstudianteCalificacionesRoute,
+  EstudianteHistorialRoute: EstudianteHistorialRoute,
+  ProfesorNotasRoute: ProfesorNotasRoute,
+  ProfesorReportesRoute: ProfesorReportesRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  EstudianteIndexRoute: EstudianteIndexRoute,
+  ProfesorIndexRoute: ProfesorIndexRoute,
+  ProfesorAsistenciaCsIdRoute: ProfesorAsistenciaCsIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
