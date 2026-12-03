@@ -18,14 +18,14 @@ function Cursos() {
     <>
       <PageHeader title="Mis Cursos Asignados" desc={`Hola, ${s.user?.nombre ?? ""}. Selecciona un curso para tomar asistencia.`} />
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-        {mis.map((c, i) => {
+        {mis.map((c) => {
           const ses = s.sesiones.filter((x) => x.cursoSeccionId === c.id);
           const ids = new Set(ses.map((x) => x.id));
           const p = pct(s.asistencias.filter((a) => ids.has(a.sesionId)));
           const n = s.matriculas.filter((m) => m.cursoSeccionId === c.id).length;
           return (
             <div key={c.id} className="group overflow-hidden rounded-2xl border bg-card shadow-soft transition-all hover:-translate-y-1">
-              <div className="bg-hero p-5 text-primary-foreground" style={{ filter: `hue-rotate(${i * 25}deg)` }}>
+              <div className="border-b bg-secondary p-5 text-secondary-foreground">
                 <p className="text-xs font-semibold uppercase tracking-widest opacity-80">{s.grados.find((g) => g.id === c.gradoId)?.nombre} · Sección {c.seccion}</p>
                 <h2 className="mt-1 text-2xl font-extrabold">{c.curso}</h2>
               </div>

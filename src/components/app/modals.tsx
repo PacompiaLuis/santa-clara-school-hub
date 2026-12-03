@@ -8,10 +8,10 @@ import { EstadoBadge, Fase2Badge } from "./common";
 import { cn } from "@/lib/utils";
 
 const colores = [
-  ["Índigo Profundo", "#312E81", "bg-primary-deep"], ["Azul Real", "#4338CA", "bg-primary"],
-  ["Oro Ámbar", "#F59E0B", "bg-gold"], ["Gris Perla", "#F1F5F9", "bg-background border"],
-  ["Blanco Puro", "#FFFFFF", "bg-card border"], ["Borde", "#E2E8F0", "bg-border"],
-  ["Esmeralda", "#10B981", "bg-success"], ["Coral", "#EF4444", "bg-destructive"], ["Azul Cielo", "#0EA5E9", "bg-info"],
+  ["Índigo Profundo", "Primario profundo", "bg-primary-deep"], ["Índigo Suave", "Primario", "bg-primary"],
+  ["Ámbar Suave", "Acento", "bg-gold"], ["Gris Perla", "Fondo", "bg-background border"],
+  ["Blanco", "Superficie", "bg-card border"], ["Gris Claro", "Borde", "bg-border"],
+  ["Verde Sereno", "Presente", "bg-success"], ["Rojo Atenuado", "Ausente", "bg-destructive"], ["Azul Sereno", "Información", "bg-info"],
 ];
 
 export function KitUIModal({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {

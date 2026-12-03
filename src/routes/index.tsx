@@ -38,7 +38,6 @@ function Login() {
 
   const entrar = (u: Usuario) => {
     setUser(u);
-    toast.success(`Bienvenido(a), ${u.nombre.split(" ")[0]}`);
     void navigate({ to: destino[u.rol] });
   };
 
@@ -59,13 +58,12 @@ function Login() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <section className="relative hidden flex-col justify-between overflow-hidden bg-hero p-12 text-primary-foreground lg:flex">
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-gold/20 blur-3xl" />
+      <section className="relative hidden flex-col justify-between overflow-hidden border-r bg-hero p-12 text-foreground lg:flex">
         <Logo onDark className="h-20 self-start" />
         <div className="relative">
-          <span className="rounded-full bg-gold px-3 py-1 text-xs font-bold text-gold-foreground">Año Escolar 2026</span>
+          <span className="rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-xs font-bold text-gold-foreground">Año Escolar 2026</span>
           <h1 className="mt-5 text-4xl font-extrabold leading-tight xl:text-5xl">Sistema Web de Control de Asistencia Escolar</h1>
-          <p className="mt-4 max-w-md text-primary-foreground/80">Del cuaderno de papel a un registro digital, confiable y auditable para toda la comunidad Santa Clara.</p>
+          <p className="mt-4 max-w-md text-muted-foreground">Del cuaderno de papel a un registro digital, confiable y auditable para toda la comunidad Santa Clara.</p>
           <div className="mt-10 grid gap-4">
             {[
               [FileX2, "Adiós a los registros en papel", "La asistencia se toma en segundos desde cualquier dispositivo."],
@@ -74,15 +72,15 @@ function Login() {
             ].map(([Icon, t, d]) => {
               const I = Icon as typeof Zap;
               return (
-                <div key={t as string} className="flex gap-4 rounded-2xl border border-primary-foreground/15 bg-primary-foreground/10 p-4 backdrop-blur">
-                  <div className="h-fit rounded-xl bg-gold p-2 text-gold-foreground"><I className="h-5 w-5" /></div>
-                  <div><p className="font-display font-bold">{t as string}</p><p className="text-sm text-primary-foreground/75">{d as string}</p></div>
+                <div key={t as string} className="flex gap-4 border-t border-border py-4">
+                  <div className="h-fit rounded-lg bg-primary/10 p-2 text-primary"><I className="h-5 w-5" /></div>
+                  <div><p className="font-display font-bold">{t as string}</p><p className="text-sm text-muted-foreground">{d as string}</p></div>
                 </div>
               );
             })}
           </div>
         </div>
-        <p className="relative text-xs text-primary-foreground/60">I.E.P. Santa Clara · Arequipa, Perú</p>
+        <p className="relative text-xs text-muted-foreground">I.E.P. Santa Clara · Arequipa, Perú</p>
       </section>
 
       <section className="flex items-center justify-center p-6 sm:p-10">

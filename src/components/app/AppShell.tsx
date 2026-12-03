@@ -48,7 +48,7 @@ export function AppShell({ rol, children }: { rol: Rol; children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen w-full">
-      <aside className={cn("fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-sidebar text-sidebar-foreground transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0", mob ? "translate-x-0" : "-translate-x-full")}>
+      <aside className={cn("fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r bg-sidebar text-sidebar-foreground transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0", mob ? "translate-x-0" : "-translate-x-full")}>
         <div className="p-4"><Logo onDark className="h-16 w-full justify-center" /></div>
         <p className="px-5 pb-2 text-xs font-semibold uppercase tracking-widest text-sidebar-foreground/60">{rolLabel[rol]}</p>
         <nav className="flex-1 space-y-1 px-3">
